@@ -57,7 +57,30 @@
   .foot-link { color: rgba(255,255,255,0.6); font-size: 14.5px; text-decoration: none; transition: color .8s cubic-bezier(.65,0,.35,1); }
   .foot-link:hover { color: #fff; text-decoration: none; }
   .foot-cols { display: grid; grid-template-columns: minmax(0,1fr) auto auto; gap: 44px clamp(48px,7vw,96px); align-items: start; }
-  @media (max-width: 640px) { .foot-cols { grid-template-columns: auto auto; justify-content: start; gap: 32px 56px; } .foot-cols > :first-child { grid-column: 1 / -1; } }
+  @media (min-width: 641px) {
+    .foot { padding: 72px 0 32px !important; }
+    .foot-cols { gap: 0 clamp(48px,7vw,96px); }
+    .foot-brand { display: contents !important; }
+    .foot-brand > img:first-child { height: 44px !important; margin: 0 !important; }
+    .foot-col { gap: 0 !important; }
+    .foot-col > span { margin-bottom: 14px !important; color: rgba(255,255,255,0.55) !important; }
+    .foot-col .foot-link { padding: 6px 0; line-height: 20px; font-size: 16px; color: rgba(255,255,255,0.85); transition-duration: .4s; }
+    .foot-col .foot-link:hover { color: var(--tdl-coral); }
+    .foot-copy { order: 3; grid-column: 1 / -1; margin-top: 56px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,0.12); line-height: 18px; font-size: 12px !important; color: rgba(255,255,255,0.6) !important; }
+    .foot-mark { display: block !important; order: 4; grid-column: 1 / -1; justify-self: end; height: 18px; width: auto; margin-top: -18px; }
+  }
+  .foot-mark { display: none; }
+  @media (max-width: 640px) {
+    .foot { padding: 48px 0 calc(24px + env(safe-area-inset-bottom)) !important; }
+    .foot-cols { grid-template-columns: auto auto; justify-content: space-between; gap: 0 24px; }
+    .foot-brand { display: contents !important; }
+    .foot-brand > img:first-child { grid-column: 1 / -1; height: 36px !important; margin: 0 0 40px !important; }
+    .foot-col { gap: 0 !important; }
+    .foot-col > span { margin-bottom: 8px !important; color: rgba(255,255,255,0.55) !important; }
+    .foot-col .foot-link { padding: 10px 0; line-height: 20px; font-size: clamp(14.5px,4.1vw,16px); color: rgba(255,255,255,0.85); }
+    .foot-copy { order: 3; grid-column: 1 / -1; margin-top: 32px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.12); line-height: 16px; color: rgba(255,255,255,0.6) !important; }
+    .foot-mark { display: block; order: 4; grid-column: 1 / -1; justify-self: end; height: 16px; width: auto; margin-top: -16px; }
+  }
   .nav-menu-btn, .nav-panel { display: none !important; }
   @media (max-width: 479px) { .nav-group { display: none !important; } .nav-menu-btn, .nav-panel { display: flex !important; } }
   .gfx-break { display: none; }
@@ -106,25 +129,30 @@
   .hero-cell { overflow: hidden; background: #050505; }
   .hero-cell img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: .08; transition: opacity .4s cubic-bezier(.65,0,.35,1); }
   /* Rotating hero word */
-  @keyframes tdl-word { 0% { opacity: 0; transform: translateY(0.3em); } 100% { opacity: 1; transform: none; } }
 
   @keyframes tdl-wall { from { opacity: 0; transform: scale(1.07); } to { opacity: 1; transform: scale(1); } }
   @keyframes tdl-fade { from { opacity: 0; } to { opacity: 1; } }
   @keyframes tdl-rise { from { transform: translateY(110%); } to { transform: none; } }
   @keyframes tdl-wrise { from { transform: translateY(150%); } to { transform: none; } }
   .tdl-quick .hero-sec { animation: tdl-fade .4s cubic-bezier(.22,1,.36,1) both; }
-  .tdl-quick .hero-sec .i-wall, .tdl-quick .hero-sec .i-mask > span, .tdl-quick .hero-sec .i-rule, .tdl-quick .hero-sec .i-sub, .tdl-quick .hero-sec .i-btn { animation: none !important; }
+  .tdl-quick .hero-sec .i-wall, .tdl-quick .hero-sec .i-w, .tdl-quick .hero-sec .w-first, .tdl-quick .hero-sec .i-rule, .tdl-quick .hero-sec .i-sub, .tdl-quick .hero-sec .i-btn { animation: none !important; }
   @keyframes tdl-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-  @keyframes tdl-sub { from { opacity: 0; letter-spacing: 0.035em; } to { opacity: 1; letter-spacing: 0; } }
+  @keyframes tdl-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
   .i-wall { animation: tdl-wall 1.2s cubic-bezier(.22,1,.36,1) both; }
   .i-nav { animation: tdl-fade 1.2s cubic-bezier(.22,1,.36,1) both; }
-  .i-mask { display: block; overflow: hidden; padding-bottom: .16em; margin-bottom: -.16em; }
-  .i-mask > span { display: block; animation: tdl-rise .8s cubic-bezier(.22,1,.36,1) var(--d,1s) both; }
-  .i-rule { position: absolute; left: 0; right: 0; bottom: 0.17em; height: 5px; background: #fff; transform-origin: 0 50%; animation: tdl-line .8s cubic-bezier(.65,0,.35,1) 1.75s both; }
-  .i-sub { animation: tdl-sub .8s cubic-bezier(.22,1,.36,1) 1.9s both; }
-  .i-btn { animation: tdl-fade .8s cubic-bezier(.22,1,.36,1) 2.1s both; }
+  .i-m { display: inline-block; clip-path: inset(-.1em -.1em -.16em); }
+  .i-w { display: inline-block; animation: tdl-wrise .6s cubic-bezier(.22,1,.36,1) var(--d,.15s) both; }
+  /* Rotating hero word: old one leaves upward as the new one arrives from below */
+  @keyframes tdl-wout { from { transform: none; } to { transform: translateY(-130%); } }
+  .w-first { animation: tdl-wrise .6s cubic-bezier(.22,1,.36,1) .26s both; }
+  .w-in { animation: tdl-wrise .5s cubic-bezier(.22,1,.36,1) both; }
+  .w-out { position: absolute; left: 0; right: 0; top: 0; animation: tdl-wout .5s cubic-bezier(.22,1,.36,1) both; }
+  .i-rule { position: absolute; left: 0; right: 0; bottom: 0.17em; height: 5px; background: #fff; transform-origin: 0 50%; animation: tdl-line .6s cubic-bezier(.22,1,.36,1) .4s both; }
+  .i-sub { animation: tdl-up .6s cubic-bezier(.22,1,.36,1) .6s both; }
+  .i-btn { animation: tdl-up .6s cubic-bezier(.22,1,.36,1) .7s both; }
   @media (prefers-reduced-motion: reduce) {
-    .i-wall, .i-nav, .i-mask > span, .i-rule, .i-sub, .i-btn { animation: tdl-fade .4s cubic-bezier(.22,1,.36,1) both !important; animation-delay: 0s !important; }
+    .w-out { display: none !important; }
+    .i-wall, .i-nav, .i-w, .w-first, .w-in, .i-rule, .i-sub, .i-btn { animation: tdl-fade .4s cubic-bezier(.22,1,.36,1) both !important; animation-delay: 0s !important; }
   }
 
   /* LAB scroll-colored letters */
@@ -212,9 +240,9 @@
       <div style="position:relative;z-index:3;pointer-events:none;text-align:center;width:calc(100% - 2 * clamp(20px, 4vw, 48px));max-width:1200px;margin-left:auto;margin-right:auto;padding:40px 0 90px;">
         <h1 class="hero-h1" style="margin:0;color:#fff;font-weight:800;letter-spacing:-0.03em;line-height:1.08;font-size:clamp(30px,5vw,64px);">
           <span class="hero-row" style="display:flex;align-items:baseline;justify-content:center;gap:0.16em;white-space:nowrap;">
-            <span class="i-mask" style="--d:1s;"><span>Create the</span></span><span class="hero-slot" style="position:relative;display:inline-block;border-bottom:5px solid transparent;padding:0 0.1em 0.2em;text-align:center;"><span class="i-rule" aria-hidden="true"></span><span class="hero-sizer" aria-hidden="true" style="display:grid;"><span style="grid-area:1/1;">response</span><span style="grid-area:1/1;">impact</span><span style="grid-area:1/1;">support</span><span style="grid-area:1/1;">reaction</span><span style="grid-area:1/1;">exposure</span></span><span style="position:absolute;left:0;right:0;top:0;text-align:center;overflow:hidden;padding-bottom:.2em;">{{ wordEl }}</span></span>
+            <span><span class="i-m"><span class="i-w" style="--d:.15s;">Create</span></span> <span class="i-m"><span class="i-w" style="--d:.2s;">the</span></span></span><span class="hero-slot" style="position:relative;display:inline-block;border-bottom:5px solid transparent;padding:0 0.1em 0.2em;text-align:center;"><span class="i-rule" aria-hidden="true"></span><span class="hero-sizer" aria-hidden="true" style="display:grid;"><span style="grid-area:1/1;">response</span><span style="grid-area:1/1;">impact</span><span style="grid-area:1/1;">support</span><span style="grid-area:1/1;">reaction</span><span style="grid-area:1/1;">exposure</span></span><span style="position:absolute;left:0;right:0;top:0;text-align:center;overflow:hidden;padding-bottom:.2em;">{{ wordEl }}</span></span>
           </span>
-          <span class="i-mask" style="--d:1.2s;"><span><span class="hero-br">your mission </span>deserves.</span></span>
+          <span style="display:block;"><span class="hero-br"><span class="i-m"><span class="i-w" style="--d:.31s;">your</span></span> <span class="i-m"><span class="i-w" style="--d:.36s;">mission</span></span> </span><span class="i-m"><span class="i-w" style="--d:.41s;">deserves.</span></span></span>
         </h1>
         <p class="i-sub" style="margin:22px auto 0;color:rgba(255,255,255,0.78);font-size:clamp(17px,2.2vw,22px);line-height:1.5;max-width:620px;"><span class="hero-br">Original design and video </span>that moves people to act.</p>
         <div class="i-btn" style="margin-top:38px;pointer-events:auto;display:inline-flex;">
@@ -321,7 +349,7 @@
         <div style="width:calc(100% - 2 * clamp(20px, 4vw, 48px));max-width:1200px;margin-left:auto;margin-right:auto;display:flex;flex-direction:column;align-items:center;gap:clamp(36px,5vw,56px);">
         <h2 style="position:relative;z-index:2;margin:0;text-align:center;font-weight:800;letter-spacing:-0.03em;line-height:1.08;font-size:clamp(34px,6.6vw,96px);color:#fff;">
           <span data-x="l1" style="display:block;transform:translateX(-110vw);">You have a mission.</span>
-          <span data-x="l2" style="display:block;transform:translateX(110vw);">We make people feel it.</span>
+          <span data-x="l2" style="display:block;transform:translateX(110vw);">We make people feel&nbsp;it.</span>
         </h2>
         <div data-x="btn" style="position:relative;z-index:2;display:inline-flex;opacity:0;transform:translateY(16px);">
           <x-import component-from-global-scope="TheDesignLabDesignSystem_0dc32b.Button" variant="primary" size="lg" onClick="{{ goContact }}" hint-size="auto,54px"><span style="text-transform:uppercase;letter-spacing:0.18em;font-size:15px;font-weight:700;">Let's create together</span><img src="assets/mark-white.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" style="width:16px;height:auto;display:inline-block;"></x-import>
@@ -451,17 +479,17 @@
   </sc-if>
 
   <!-- FOOTER -->
-  <footer style="background:#111;border-top:1px solid rgba(255,255,255,0.12);color:#fff;padding:clamp(40px,5.5vw,64px) 0;">
+  <footer class="foot" style="background:#111;border-top:1px solid rgba(255,255,255,0.12);color:#fff;padding:clamp(40px,5.5vw,64px) 0;">
     <div class="foot-cols" style="width:calc(100% - 2 * clamp(20px,4vw,48px));max-width:1200px;margin:0 auto;">
-      <div style="display:flex;flex-direction:column;justify-content:space-between;gap:28px;align-self:stretch;"><img src="assets/logo-white.svg" alt="the design lab" loading="lazy" decoding="async" style="height:30px;width:auto;align-self:flex-start;display:block;margin-top:2px;"><span style="font-size:11px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.4);">© 2026 The Design Lab</span></div>
-      <div style="display:flex;flex-direction:column;gap:11px;">
+      <div class="foot-brand" style="display:flex;flex-direction:column;justify-content:space-between;gap:28px;align-self:stretch;"><img src="assets/logo-white.svg" alt="the design lab" loading="lazy" decoding="async" style="height:30px;width:auto;align-self:flex-start;display:block;margin-top:2px;"><span class="foot-copy" style="font-size:11px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.4);">© 2026 The Design Lab</span><img class="foot-mark" src="assets/mark-coral.svg" alt="" aria-hidden="true"></div>
+      <div class="foot-col" style="display:flex;flex-direction:column;gap:11px;">
         <span style="font-size:12px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:10px;line-height:1;">Menu</span>
         <a href="#" class="foot-link" onClick="{{ goHome }}">Home</a>
         <a href="#" class="foot-link" onClick="{{ goVideos }}">Videos</a>
         <a href="#" class="foot-link" onClick="{{ goGraphics }}">Graphics</a>
         <a href="#" class="foot-link" onClick="{{ goContact }}">Contact</a>
       </div>
-      <div style="display:flex;flex-direction:column;gap:11px;">
+      <div class="foot-col" style="display:flex;flex-direction:column;gap:11px;">
         <span style="font-size:12px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:10px;line-height:1;">Contact</span>
         <a href="mailto:bracha@thedesignlabnj.com" class="foot-link">bracha@thedesignlabnj.com</a>
         <a href="tel:7328061212" class="foot-link">732.806.1212</a>
@@ -510,7 +538,7 @@ class Component extends DCLogic {
     gfxCat: 'ALL',
     vidCat: 'ALL',
     tIndex: 0, fly: -1, flyDir: 1,
-    wordIndex: 4,
+    wordIndex: 1,
     submitted: false,
     lightbox: null,
     form: { name:'', email:'', phone:'', orgRole:'', help:'', about:'', invest:'', hear:'' },
@@ -518,16 +546,18 @@ class Component extends DCLogic {
 
   testimonials = [
     { quote: '“When you hire Bracha and her team, you aren\u2019t simply hiring a designer to do the work for you. She becomes part of your team and cares about the project deeply. Her dedication leads to visually enthralling work along with a great working experience.”', name: 'Nesanel Gantz', org: 'Yad Lachim' },
+    { quote: '“The Design Lab was such a pleasure to work with! They took on our project on incredibly short notice and put together such a beautiful and meaningful video. They made the entire process so easy, and we couldn\u2019t be happier with the end result. We highly recommend Bracha and look forward to working with her again!”', name: 'Zc Schwartz', org: 'Bikkur Cholim of Philadelphia' },
+    { quote: '“It was 100% a pleasure working with The Design Lab. No matter how last-minute our requests were, you came through on everything we asked, every single time. An excellent experience from start to finish.”', name: 'Yossi Klein', org: 'Mercaz Daf Yomi (MDY)' },
     { quote: '“The way you took simple, amateur clips and turned them into something warm, polished, and exciting is truly impressive. It\u2019s amazing to see how ordinary moments can be transformed into a video that truly makes you feel the yeshiva.”', name: 'E. Rothschild', org: 'Mesivta of Long Beach' },
     { quote: '“From the original consultation to the detailed scripts and concepts to the constant communication along the way, every part of the project was a blissful experience! Watching the final video was a true reflection of the heart and soul that Bracha put into each detail.”', name: 'Esti Fischer', org: 'Camp Tehilla' },
     { quote: '“The Design Lab was a pleasure to work with from start to finish. Their team quickly understood the scope of our project, provided clear action plans, and guided the process seamlessly. The final result was beautifully designed, thoughtfully executed, and successfully expanded our brand look and feel.”', name: 'J. David', org: 'Rubberecycle' },
     { quote: '“Bracha took our vision to the next level, creating a stunning masterpiece that portrayed our business in a classy and informative way. We highly recommend Design Lab!”', name: '', org: 'Roller Shade Design Group' },
     { quote: '“Working with Bracha was an absolute pleasure \u2014 efficient, creative, and got the job done quickly. I would definitely use her again.”', name: 'R. Thursch', org: 'Kol Moshe' },
-    { quote: '“It was 100% a pleasure working with The Design Lab. No matter how last-minute our requests were, you came through on everything we asked, every single time. An excellent experience from start to finish.”', name: 'Yossi Klein', org: 'Mercaz Daf Yomi (MDY)' },
     { quote: '“Working with The Design Lab on our mikvah campaign was a real pleasure. The work was top-quality and beautiful, and worth every bit of the investment. She was always flexible and made herself available whenever we needed. Highly recommended!”', name: 'Y. Silber', org: 'Mikvah of Central Howell' },
   ];
 
   logos = [
+    { src: 'assets/logos/bikkurcholim.png', name: 'Bikkur Cholim of Philadelphia' },
     { src: 'assets/logos/accurate.png', name: 'Accurate' },
     { src: 'assets/logos/advance.png', name: 'Advance' },
     { src: 'assets/logos/cucine.png', name: 'Cucine' },
@@ -808,6 +838,24 @@ class Component extends DCLogic {
       if (n % 2) { x.save(); x.translate(px + tw, 0); x.scale(-1, 1); x.drawImage(fr, 0, 0, tw, H); x.restore(); } else x.drawImage(fr, px, 0, tw, H);
     }
   }
+  _logoBoxes = {};
+  // Finds the visible part of a logo image and how solid it is (0 to 1)
+  _logoBox(im) {
+    const key = im.currentSrc || im.src; if (this._logoBoxes[key]) return this._logoBoxes[key];
+    const W = im.naturalWidth || 1, H = im.naturalHeight || 1, box = { W, H, x: 0, y: 0, w: W, h: H, ink: 0.4 };
+    try {
+      const s = 240 / Math.max(W, H), cw = Math.max(1, Math.round(W * s)), ch = Math.max(1, Math.round(H * s));
+      const c = document.createElement('canvas'); c.width = cw; c.height = ch;
+      const x = c.getContext('2d'); x.drawImage(im, 0, 0, cw, ch);
+      const d = x.getImageData(0, 0, cw, ch).data; let x0 = cw, y0 = ch, x1 = -1, y1 = -1, sum = 0;
+      for (let j = 0; j < ch; j++) for (let i = 0; i < cw; i++) { const a = d[(j * cw + i) * 4 + 3]; if (a > 24) { sum += a; if (i < x0) x0 = i; if (i > x1) x1 = i; if (j < y0) y0 = j; if (j > y1) y1 = j; } }
+      if (x1 >= x0 && y1 >= y0) {
+        const bw = x1 - x0 + 1, bh = y1 - y0 + 1;
+        box.x = x0 * W / cw; box.y = y0 * H / ch; box.w = bw * W / cw; box.h = bh * H / ch; box.ink = Math.max(0.05, sum / 255 / (bw * bh));
+      }
+    } catch (err) { /* fall back to the full image */ }
+    return (this._logoBoxes[key] = box);
+  }
   _fitCards(force) {
     const w = this.tWrap && this.tWrap.current; if (!w) { this._tFitW = 0; return; }
     if (!force && this._tFitW === window.innerWidth && this._tFitEl === w) return;
@@ -954,15 +1002,14 @@ class Component extends DCLogic {
   _seen() { try { return !!sessionStorage.getItem('tdl-intro'); } catch (e) { return false; } }
   _introStart(full) {
     clearTimeout(this._wordTimer); clearInterval(this._wordTimer);
+    this._w0 = this.state.wordIndex;
     const tick = () => this.setState((st) => ({ wordIndex: st.wordIndex + 1 }));
     if (full) {
       document.documentElement.classList.remove('tdl-quick');
-      this._rotating = false;
       try { sessionStorage.setItem('tdl-intro', '1'); } catch (e) {}
-      this._wordTimer = setTimeout(() => { this._rotating = true; this.forceUpdate(); this._wordTimer = setInterval(tick, 3200); }, 1750);
+      this._wordTimer = setInterval(tick, 3200);
     } else {
       document.documentElement.classList.add('tdl-quick');
-      this._rotating = true;
       this._wordTimer = setInterval(tick, 3200);
     }
   }
@@ -1023,9 +1070,9 @@ class Component extends DCLogic {
     const va = (c) => pill(s.vidCat === c);
     const ga = (c) => pill(s.gfxCat === c);
 
-    const word = this.words[s.wordIndex % this.words.length];
-    const wc = this.wordColors[s.wordIndex % this.wordColors.length];
-    const wordEl = React.createElement('span', { key: s.wordIndex, style: { display: 'block', whiteSpace: 'nowrap', textAlign: 'center', color: wc, animation: this._rotating ? 'tdl-word .4s cubic-bezier(.22,1,.36,1) both' : 'none', opacity: this._rotating ? 1 : 0 } }, word);
+    const wSpan = (i, cls) => React.createElement('span', { key: cls + i, className: cls, 'aria-hidden': cls === 'w-out' ? 'true' : undefined, style: { display: 'block', whiteSpace: 'nowrap', textAlign: 'center', color: this.wordColors[i % this.wordColors.length] } }, this.words[i % this.words.length]);
+    const w0 = this._w0 === undefined ? s.wordIndex : this._w0;
+    const wordEl = s.wordIndex === w0 ? wSpan(s.wordIndex, 'w-first') : [wSpan(s.wordIndex - 1, 'w-out'), wSpan(s.wordIndex, 'w-in')];
 
     return {
       notHome: s.page !== 'home',
@@ -1046,11 +1093,16 @@ class Component extends DCLogic {
       onHeroMove: this.onHeroMove, heroLayer: this.heroLayer, wordEl,
       hlHead: this.hlHead, ctaSection: this.ctaSection, confettiCanvas: this.confettiCanvas,
       logosLoop: [...allL, ...allL],
+      // Sizes every logo by its visible artwork (ignores empty borders) and evens out
+      // light vs heavy marks, so any logo added later matches the others automatically.
       sizeLogo: (e) => {
-        const im = e.currentTarget, ar = (im.naturalWidth / im.naturalHeight) || 1;
-        let hh = Math.sqrt(3600 / ar), w = hh * ar;
-        if (hh > 60) { hh = 60; w = hh * ar; } if (w > 180) { w = 180; hh = w / ar; }
-        im.style.height = Math.round(hh) + 'px'; im.style.width = Math.round(w) + 'px';
+        const im = e.currentTarget, m = this._logoBox(im);
+        const ar = m.w / m.h || 1, ink = Math.min(1.25, Math.max(0.85, Math.pow(0.4 / m.ink, 0.35)));
+        let hh = Math.sqrt(3600 * ink / ar);
+        hh = Math.min(hh, 60, 180 / ar);
+        const k = hh / m.h, r = (n) => Math.round(n * 10) / 10;
+        im.style.width = r(m.W * k) + 'px'; im.style.height = r(m.H * k) + 'px';
+        im.style.margin = r(-m.y * k) + 'px ' + r(72 - (m.W - m.x - m.w) * k) + 'px ' + r(-(m.H - m.y - m.h) * k) + 'px ' + r(-m.x * k) + 'px';
       },
 
       currentQuote: t.quote, currentWho: (t.name ? t.name + ', ' : '') + t.org,

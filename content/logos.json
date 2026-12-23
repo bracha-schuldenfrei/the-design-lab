@@ -1,6 +1,11 @@
 {
   "items": [
     {
+      "name": "Bikkur Cholim of Philadelphia",
+      "image": "assets/logos/bikkurcholim.png",
+      "show": true
+    },
+    {
       "name": "Accurate",
       "image": "assets/logos/accurate.png",
       "show": true
